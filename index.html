@@ -1,0 +1,122 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Guion de Defensa Sincronizado - Sistema Tally IP</title>
+    <style>
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            line-height: 1.6;
+            color: #333;
+            max-width: 800px;
+            margin: 0 auto;
+            padding: 40px 20px;
+        }
+        h1 {
+            color: #004085;
+            text-align: center;
+            border-bottom: 3px solid #004085;
+            padding-bottom: 15px;
+            margin-bottom: 30px;
+        }
+        h2 {
+            color: #004085;
+            background-color: #e2e3e5;
+            padding: 10px 15px;
+            border-radius: 5px;
+            font-size: 1.2em;
+            margin-top: 30px;
+        }
+        p {
+            margin-bottom: 15px;
+            text-align: justify;
+        }
+        .slide-marker {
+            display: inline-block;
+            background-color: #dc3545;
+            color: white;
+            font-weight: bold;
+            padding: 3px 8px;
+            border-radius: 3px;
+            font-size: 0.85em;
+            margin-bottom: 5px;
+            margin-top: 15px;
+        }
+        .speaker-christian {
+            font-weight: bold;
+            color: #0056b3;
+        }
+        .speaker-barila {
+            font-weight: bold;
+            color: #28a745;
+        }
+        ul {
+            list-style-type: none;
+            padding-left: 0;
+        }
+        li {
+            margin-bottom: 12px;
+            padding-left: 15px;
+            border-left: 3px solid #ccc;
+        }
+    </style>
+</head>
+<body>
+
+    <h1>Guion de Defensa: Sistema Tally IP (Sincronizado)</h1>
+
+    <h2>Bloque 1: Introducción y Planteamiento</h2>
+    <ul>
+        <div class="slide-marker">▶ [Diapositiva 1 - Portada]</div>
+        <li><span class="speaker-christian">[Christian]:</span> "Buenos días a todos los miembros del tribunal. Somos Barila Sota y Christian Imbaquingo, y venimos a presentar nuestro proyecto: un Sistema de Luces Tally para Producción IP."</li>
+        
+        <div class="slide-marker">▶ [Pase a Diapositiva 2 - Índice]</div>
+        <li><span class="speaker-christian">[Christian]:</span> "Como requiere la normativa del proyecto, me gustaría hacer una breve introducción técnica en inglés sobre los objetivos principales de nuestro trabajo. <em>This project aims to design and implement a low-cost, wireless multi-camera system with integrated tally signaling. This was achieved using two ESP32-CAM modules connected to a local Wi-Fi network, a computer running OBS Studio, and WebSocket communication. Each module acts as a basic IP camera, transmitting video over the local network to our production software. When a camera is active in the program, the system automatically activates its integrated flash to visually indicate that the camera is in use. Our main goal was to offer a simple, economical, and reproducible solution for educational environments or small-format audiovisual productions.</em>"</li>
+        
+        <div class="slide-marker">▶ [Pase a Diapositiva 3 - Introducción]</div>
+        <li><span class="speaker-christian">[Christian]:</span> "Volviendo al castellano, en la producción audiovisual actual, el operador de cámara necesita saber si su señal está en el aire (Programa) o en preparación (Preview). Los sistemas Tally comerciales son cerrados y caros."</li>
+        
+        <div class="slide-marker">▶ [Pase a Diapositiva 4 - Objetivos]</div>
+        <li><span class="speaker-christian">[Christian]:</span> "Por ello, nuestro objetivo ha sido crear un sistema multicámara IP compuesto por tres cámaras (dos ESP32-CAM y una cámara Axis IP) que sea inalámbrico y de código abierto. Para detallar la justificación de este hardware, le paso la palabra a mi compañero Barila."</li>
+    </ul>
+
+    <h2>Bloque 2: Justificación y Componentes</h2>
+    <ul>
+        <div class="slide-marker">▶ [Pase a Diapositiva 5 - Justificación de la solución]</div>
+        <li><span class="speaker-barila">[Barila]:</span> "Elegimos la ESP32-CAM por su bajísimo coste, su conexión Wi-Fi y porque nos permite aprovechar su flash integrado como luz Tally, eliminando la necesidad de añadir componentes externos. Optamos por OBS Studio porque permite recibir vídeo IP, gestionar escenas e integra el servidor WebSocket necesario para enviar las alertas."</li>
+        
+        <div class="slide-marker">▶ [Pase a Diapositiva 6 - Componentes utilizados]</div>
+        <li><span class="speaker-barila">[Barila]:</span> "A nivel de hardware trabajamos con los módulos ESP32, un equipo central y una Raspberry Pi 5 con una cámara Axis para ampliaciones. En software, programamos en Arduino IDE, utilizamos OBS para la realización y el formato JSON para la comunicación."</li>
+    </ul>
+
+    <h2>Bloque 3: Arquitectura y Montaje</h2>
+    <ul>
+        <div class="slide-marker">▶ [Pase a Diapositiva 7 - Arquitectura del sistema]</div>
+        <li><span class="speaker-christian">[Christian]:</span> "Nuestra arquitectura se basa en que las cámaras ESP32-CAM envían el vídeo por la red Wi-Fi local hacia OBS Studio. En paralelo, OBS emite los eventos de cambio de escena mediante WebSocket."</li>
+        
+        <div class="slide-marker">▶ [Pase a Diapositiva 8 - Montaje y configuración]</div>
+        <li><span class="speaker-christian">[Christian]:</span> "El montaje lo dividimos en cuatro pasos clave: programación, configuración de red, integración en OBS y configuración de la Raspberry Pi. Durante el primer paso de programación nos enfrentamos al error <code>0x106</code>, el cual impedía que la cámara inicializara. Logramos solucionarlo editando el archivo <code>board_config.h</code> para forzar exclusivamente el modelo <code>CAMERA_MODEL_AI_THINKER</code>."</li>
+    </ul>
+
+    <h2>Bloque 4: Funcionamiento Lógico y Pruebas</h2>
+    <ul>
+        <div class="slide-marker">▶ [Pase a Diapositiva 9 - Pruebas en directo]</div>
+        <li><span class="speaker-barila">[Barila]:</span> "El funcionamiento lógico tiene cinco fases. Cuando cambiamos de cámara, OBS envía un evento por el puerto WebSocket 4455. Las cámaras reciben un mensaje JSON, comparan la escena activa con la suya y, si coinciden, el pin GPIO 4 enciende el flash."</li>
+        <li><span class="speaker-christian">[Christian]:</span> "Además de la conmutación en local, llevamos el sistema más allá. Utilizamos la Raspberry Pi 5 conectada a la cámara Axis mediante Ethernet para comprobar su viabilidad como estación auxiliar. También programamos en Python un script con la librería <code>gpiozero</code> para controlar un servomotor con un joystick, preparando el terreno para un futuro sistema PTZ. Finalmente, realizamos una retransmisión en directo real y estable enviando la señal final de OBS hacia la plataforma EducaMadrid."</li>
+    </ul>
+
+    <h2>Bloque 5: Mejoras Futuras y Cierre</h2>
+    <ul>
+        <div class="slide-marker">▶ [Pase a Diapositiva 10 - Mejoras futuras]</div>
+        <li><span class="speaker-barila">[Barila]:</span> "Como líneas de mejora, planteamos incorporar luces Tally externas de mayor tamaño, implementar un control PTZ completo en las carcasas, establecer reservas IP por DHCP y añadir seguridad al WebSocket."</li>
+        
+        <div class="slide-marker">▶ [Pase a Diapositiva 11 - Conclusiones]</div>
+        <li><span class="speaker-christian">[Christian]:</span> "En conclusión, hemos desarrollado un sistema multicámara IP funcional, superando los retos de red y hardware. El éxito de este proyecto se resume en su accesibilidad: hemos logrado una solución operativa con un coste directo en materiales de apenas 45,98 €."</li>
+        
+        <div class="slide-marker">▶ [Pase a Diapositiva 12 - Cierre]</div>
+        <li><span class="speaker-christian">[Christian]:</span> "Muchas gracias por su atención. Quedamos a su entera disposición para cualquier pregunta que deseen plantear."</li>
+    </ul>
+
+</body>
+</html>
